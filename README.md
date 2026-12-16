@@ -4,7 +4,26 @@
 
 No windows to keep open, no widgets to find. Write a note, and it's on your desktop.
 
+[![Latest release](https://img.shields.io/github/v/release/salahasfan02/blueprint-notes?label=download&color=1f4fa8)](https://github.com/salahasfan02/blueprint-notes/releases/latest)
+![macOS 14+](https://img.shields.io/badge/macOS-14%2B-1f4fa8)
+![Apple Silicon and Intel](https://img.shields.io/badge/Apple%20Silicon%20%2B%20Intel-universal-1f4fa8)
+
 ![Blueprint Notes wallpaper](screenshots/blueprint.jpg)
+
+## Download
+
+1. Grab **`BlueprintNotes.zip`** from the [latest release](https://github.com/salahasfan02/blueprint-notes/releases/latest).
+2. Unzip it and drag **BlueprintNotes** into your **Applications** folder.
+3. Open it. A grid icon appears in your menu bar.
+
+> **"Apple could not verify…" warning?** The app isn't notarised by Apple (that needs a paid developer account), so macOS blocks it the first time.
+> Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. Or run this once in Terminal:
+>
+> ```bash
+> xattr -dr com.apple.quarantine "/Applications/BlueprintNotes.app"
+> ```
+>
+> Prefer not to? [Build it yourself](#build-from-source) from the source in this repo. It's one Swift file.
 
 ## Features
 
@@ -16,18 +35,23 @@ No windows to keep open, no widgets to find. Write a note, and it's on your desk
 - **Safe to try.** Your original wallpaper is remembered. **Restore Original Wallpaper** puts it back.
 - **Fits your screen.** It renders at your display's native Retina resolution and keeps clear of the menu bar and Dock.
 
-### Background presets
+### Arrange window
 
-| Midnight | Graphite | Forest |
-| --- | --- | --- |
-| ![Midnight](screenshots/midnight.jpg) | ![Graphite](screenshots/graphite.jpg) | ![Forest](screenshots/forest.jpg) |
+Move, edit and delete blocks on a live preview of your desktop. The palette button switches backgrounds, and **+** adds a note.
 
-## Requirements
+![Arrange window](screenshots/arrange-window.jpg)
 
-- macOS 14 Sonoma or later
-- Xcode **or** just the Command Line Tools (`xcode-select --install`)
+### Backgrounds
 
-## Build & run
+| Midnight | Graphite |
+| --- | --- |
+| ![Midnight](screenshots/midnight.jpg) | ![Graphite](screenshots/graphite.jpg) |
+| **Forest** | **Your own image** |
+| ![Forest](screenshots/forest.jpg) | ![Custom image](screenshots/custom-image.jpg) |
+
+## Build from source
+
+You need macOS 14 Sonoma or later, plus Xcode **or** just the Command Line Tools (`xcode-select --install`).
 
 ```bash
 git clone https://github.com/salahasfan02/blueprint-notes.git
@@ -36,7 +60,7 @@ cd blueprint-notes
 open BlueprintNotes.app
 ```
 
-To keep it around, drag `BlueprintNotes.app` into `/Applications`. To start it when you log in, add it under **System Settings → General → Login Items**.
+`build.sh` makes a universal app that runs on both Apple Silicon and Intel Macs. To keep it around, drag `BlueprintNotes.app` into `/Applications`. To start it when you log in, add it under **System Settings → General → Login Items**.
 
 ## How it works
 
